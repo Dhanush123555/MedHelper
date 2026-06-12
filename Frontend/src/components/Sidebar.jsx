@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import {Columns2Icon} from 'lucide-react'
-import  { useLocation } from 'react-router-dom'
+import {ArrowLeft, Columns2Icon, Layers, Search, SquarePenIcon} from 'lucide-react'
+import  { Link, useLocation } from 'react-router-dom'
 
 const Sidebar = () => {
   const[SidebarButton, SetSidebarButton] = useState("chat")
@@ -10,35 +10,58 @@ const Sidebar = () => {
 
   const { pathname } = useLocation()
 
-useEffect(()=>{
-  SetSidebarButton(pathname.slice(1))
-}, [pathname])
+  useEffect(()=>{
+    SetSidebarOpen(false)
+  }, [pathname])
 
 
-  const SidebarOpenMenu = (
-    <>
-      <div className='h-screen bg-white border-r border-gray-200/40'>
-        
-      </div>
-    </>
-  )
+  const navItems = [
+    { icon: SquarePenIcon, label: "New Chat", href: ""},
+    { icon: Layers, label: "New Project", href: ""},
+    { icon: Search, label: "Search Chats", href: "/allchats"},
+  ]
+
+
   return (
-    <div className='flex'>
+    <div className={`relative h-screen bg-white border-gray-200/40 
+       transition-all duration-300 flex flex-col border-r
+      ${SidebarOpen ? "w-64" : "w-13"}`}>
 
-      <div className='w-12 h-screen bg-gray-200/40 flex flex-row justify-center items-start'>
+        {/* Toggle Button */}
         <button onClick={()=>SetSidebarOpen(!SidebarOpen)} 
-          className='rounded-lg mt-4 p-1 hover:bg-gray-500/20'>
-            <Columns2Icon size={20} />
+          className={`absolute transition-all duration-300 rounded-lg mt-2 p-2.5 hover:bg-gray-500/10 ${SidebarOpen ? "right-2" : "right-1"}`}>
+            {SidebarOpen ? <ArrowLeft size={21} /> : <Columns2Icon size={21} />}
         </button>
-      </div>
+        
+        {/* Nav Items */}
+        <nav className="flex flex-col gap-1 mt-14">
+        {navItems.map((item) => {
 
+          const isActive = pathname.startsWith(item.href)
 
-      <aside className={`
-        overflow-x-hidden transition-all duration-300
-       ${(SidebarButton === "chat" && SidebarOpen )? "w-52" : "w-0"}`}>
-          {SidebarOpenMenu}
-      </aside>
+          return (
+            <Link key={navItems.label} to={item.href} className='flex items-center rounded-lg ml-1.5 gap-3 px-3 py-2 hover:bg-gray-500/10 cursor-pointer'>
+              <span>
+                <item.icon size={20}/>
+              </span>
+              
+              {/* Text fades in when open */}
 
+              <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${SidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"}`}>
+                {item.label}
+              </span>
+            </Link>
+          
+        )})}
+        </nav>
+
+        {/* Recents header */}
+        <div className={`whitespace-nowrap text-gray-600/40 ml-5 mt-2 overflow-hidden transition-all duration-300 ${SidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"}`}>
+                Recents
+        </div>
+
+        {/*Recent Chats */}
+        
     </div>
   )
 }
