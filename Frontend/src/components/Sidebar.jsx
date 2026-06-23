@@ -40,7 +40,9 @@ const Sidebar = () => {
           const isActive = pathname.startsWith(item.href)
 
           return (
-            <Link key={navItems.label} to={item.href} className='flex items-center rounded-lg ml-1.5 gap-3 px-3 py-2 hover:bg-gray-500/10 cursor-pointer'>
+            <Link key={navItems.label} to={item.href} 
+              className={`flex items-center rounded-lg ml-1.5 gap-3 px-3 py-2 mr-0.5
+              hover:bg-gray-500/10 cursor-pointer ${SidebarOpen && "mr-3"}`}>
               <span>
                 <item.icon size={20}/>
               </span>
@@ -56,8 +58,10 @@ const Sidebar = () => {
         </nav>
 
         {/* Recents header */}
-        <div className={`whitespace-nowrap text-gray-600/40 ml-5 mt-2 overflow-hidden transition-all duration-300 ${SidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"}`}>
-                Recents
+        <div className={`whitespace-nowrap text-gray-600/40 hover:text-gray-700 ml-5.5 tracking-widest 
+          mt-2 overflow-hidden transition-all duration-300 cursor-pointer 
+           ${SidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"}`}>
+                <p>Recents</p>
         </div>
 
         {/*Recent Chats */}
