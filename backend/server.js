@@ -3,9 +3,17 @@ import cors from "cors";
 import "dotenv/config";
 import multer from "multer";
 import connectDB from "./config/db.js";
-import dns from "dns"
+import dns from "dns";
+import { hybridSearch, processAbstract } from "./utils/chunkUtils.js";
+import { fetchRecords } from "./utils/fetchPubmed.js";
+import DocumentChunk from "./models/DocumentChunk.js";
+import { getKeywords } from "./agents/KeywordAgent.js";
+import { queryLLM } from "./agents/MainAgent.js";
+import { newMessage } from "./controllers/chatController.js";
 
 dns.setServers(['8.8.8.8', '8.8.4.4'])
+
+
 const app = express()
 const PORT = process.env.PORT || 4000;
 
@@ -16,7 +24,14 @@ app.use(multer().none())
 
 // Routes
 
-app.get("/", (req, res) => {res.send("Server is running!!!")})
+app.get("/", newMessage)
 
 await connectDB();
+
+// console.log(await processAbstract((await fetchRecords("cancer"))[0]))
+// const results = await DocumentChunk.find({})
+// for await (const doc of results){
+//     console.log(doc)
+// }
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
