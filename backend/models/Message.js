@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 const { Schema } = mongoose;
 
 const messageSchema = new Schema({
-    conversationId: {
+    chatId: {
         type: Schema.Types.ObjectId,
         ref: 'Conversation',
         required: true,
@@ -22,7 +22,6 @@ const messageSchema = new Schema({
     content: {type: String, required: true},
     retrievedContext: [{
         chunkId: { type: Schema.Types.ObjectId, ref: 'DocumentChunk'},
-        sourceDocId: { type: Schema.Types.ObjectId, ref: 'SourceDoc'},
         score: Number,
         text: String
     }]

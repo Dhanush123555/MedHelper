@@ -57,7 +57,7 @@ TONE: Clear, precise, and neutral. Avoid alarmist or reassuring language not
 supported by the source data. Write for an informed lay audience that has clinical/research expertise.
 
 OUTPUT FORMAT: Plain prose with inline [Source N] citations. End your answer 
-with a "Sources" list mapping each [Source N] to its title and pmid, so 
+with a "Sources" list mapping each [Source N] that you have mentioned to its title and pmid, so 
 the user can trace every claim back to the original paper.
 `
 export const queryLLM = async (chunks, query) => {

@@ -86,7 +86,7 @@ export async function hybridSearch(query, limit = 10) {
                 $search: {
                   index: 'chunk_text_index',
                   text: {
-                    query: keywords.join(" "),
+                    query: keywords.length ? keywords.join(" ") : "medicine",
                     path: 'text'
                   }
                 }

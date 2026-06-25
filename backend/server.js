@@ -10,6 +10,8 @@ import DocumentChunk from "./models/DocumentChunk.js";
 import { getKeywords } from "./agents/KeywordAgent.js";
 import { queryLLM } from "./agents/MainAgent.js";
 import { newMessage } from "./controllers/chatController.js";
+import authRouter from "./routes/authRouter.js";
+import chatRouter from "./routes/chatRouter.js";
 
 dns.setServers(['8.8.8.8', '8.8.4.4'])
 
@@ -24,7 +26,8 @@ app.use(multer().none())
 
 // Routes
 
-app.get("/", newMessage)
+app.use("/api/chat", chatRouter)
+app.use("/api/auth", authRouter)
 
 await connectDB();
 

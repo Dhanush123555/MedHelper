@@ -11,10 +11,10 @@ export const register = async (req, res) => {
 
         if(!email || !password) return res.status(400).json({ error: "Email and Password are required"})
         
-        const user = await User.findOne(email)
+        const user = await User.findOne({email})
         if(user)    return res.status(400).json({ error: "User already exists."})
 
-        const hashedPassword = bcrypt.hash(password, 10)
+        const hashedPassword = await bcrypt.hash(password, 10)
         await User.insertOne({
             email,
             password: hashedPassword,
@@ -23,7 +23,8 @@ export const register = async (req, res) => {
         
         return res.json({success: true})
     } catch (error) {
-        return res.status(500).json(error: "Failed to register user")
+        console.error("Error while registering user", error)
+        return res.status(500).json({error: "Failed to register user", text: error})
     }
 }
 // Login for users
@@ -70,7 +71,7 @@ export const session = (req, res) => {
 
 // Change Password
 // POST /api/auth/change-password
-export const changePassword = (req, res) => {
+export const changePassword = async (req, res) => {
     try {
         const session = req.session;
         const { currentPassword, newPassword } = req.body;
