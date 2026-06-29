@@ -1,32 +1,55 @@
 import React, { useState, useEffect } from 'react'
 import { DeleteIcon, Search, X} from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+import api from "../api/axios.js"
+import toast from 'react-hot-toast'
 
 const Allchats = () => {
 
   const [SearchText, SetSearchText] = useState("")
   const [recentChats, setRecentChats] = useState([])
+  const [Trigger, SetTrigger] = useState(0)
 
-  useEffect(()=>setRecentChats([
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-    {title: "Tailwind classes and flexboxes", chatID: 287308},
-    {title: "Something Else", chatID: 91370},
-    {title: "Some other thing else", chatID: 179077},
-  ]),[])
+  const { userId }  = useAuth()
+  const navigate = useNavigate()
+
+  const fetchAllChats = async () => {
+    const response = await api.get("/allchats")
+    console.log("reached here")
+    setRecentChats(response.data.chats)
+  }
+
+  useEffect(()=>{fetchAllChats()}, [Trigger])
+
+  const handleDelete = async (chatId) => {
+    try {
+      const response = await api.delete(`/chat/${chatId}`)
+      SetTrigger(prev => prev+1)
+    } catch (error) {
+      toast.error("Failed to delete message")
+    }
+  }
+  // useEffect(()=>setRecentChats([
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  //   {title: "Tailwind classes and flexboxes", chatID: 287308},
+  //   {title: "Something Else", chatID: 91370},
+  //   {title: "Some other thing else", chatID: 179077},
+  // ]),[])
 
   return (
     <div className='flex flex-1 justify-center h-screen'>
@@ -37,7 +60,7 @@ const Allchats = () => {
           Chats
         </span>
 
-        <button className='bg-black text-white text-sm py px-3 rounded-lg'>
+        <button className='bg-black text-white text-sm py px-3 rounded-lg' onClick={()=>navigate("/chat", {replace: true})}>
             New Chat
         </button>
       </div>
@@ -62,10 +85,10 @@ const Allchats = () => {
             return(
               <div className='flex  h-12 w-full'>
               <Link className='flex flex-1 items-center justify-between p-4 border-b border-gray-500/10
-               hover:bg-gray-500/10 hover:rounded-lg' to={`/chat/${chat.chatID} `}>
+               hover:bg-gray-500/10 hover:rounded-lg' to={`/chat/${chat.chatId} `}>
                 <p>{chat.title}</p>
-                <button onClick={(e)=>{e.stopPropagation();e.preventDefault();setRecentChats([]);}}>
-                  <X size={20} className="hover:bg-gray-500/30 m-1 p-0.5 rounded-md"/>
+                <button onClick={(e) => {e.preventDefault();e.stopPropagation();handleDelete(chat.chatId)}} className="hover:bg-gray-400/10 rounded-md p-2">
+                  <X size={20}/>
                 </button>
               </Link>
               </div>

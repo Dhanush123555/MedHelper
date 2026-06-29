@@ -37,7 +37,7 @@ export const fetchRecords = async (searchTerm, startDate = new Date(Date.now() -
     
     const search_url = `${BASE}/esearch.fcgi?db=pubmed&term=${encodeURIComponent(searchTerm)}&datetype=[edat]&mindate='${formatPubMedDate(startDate)}'&maxdate='${formatPubMedDate(endDate)}'&retmax=${limit}&retmode=json&api_key=${API_KEY}`;
     let res = await fetch(search_url);
-    if(!res.ok) console.error("response not ok", error)
+    if(!res.ok) console.error("response not ok")
     const data = await res.json();
     const pmids = data.esearchresult.idlist;
 

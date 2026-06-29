@@ -2,13 +2,10 @@ import React from 'react'
 import  { Toaster } from 'react-hot-toast'
 import {Route, Routes, Navigate} from 'react-router-dom'
 
-import Layout from './pages/Layout'
-import Chat from './pages/Chat'
-import Allchats from './pages/Allchats'
-import Projects from './pages/Projects'
-import Uploads from './pages/Uploads'
-import Subscriptions from './pages/Subscriptions'
-import LoginForm from './pages/LoginForm'
+import Layout from './pages/Layout.jsx'
+import Chat from './pages/Chat.jsx'
+import Allchats from './pages/Allchats.jsx'
+import LoginForm from './pages/LoginForm.jsx'
 
 const App = () => {
   return (
@@ -19,9 +16,6 @@ const App = () => {
         <Route element={<Layout />}>
           <Route path='/chat/:chatId?' element={<Chat />}/>
           <Route path='/allchats' element={<Allchats />}/>
-          <Route path='/projects' element={<Projects />}/>
-          <Route path='/uploads/:projectid' element={<Uploads />}/>
-          <Route path='/subscriptions/:projectid' element={<Subscriptions />}/>
         </Route>
         <Route path='*' element={<Navigate to="/login" replace />} />
       </Routes>
