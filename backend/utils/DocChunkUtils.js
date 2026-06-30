@@ -2,7 +2,7 @@ import { getKeywords } from "../agents/KeywordAgent.js";
 import DocumentChunk from "../models/DocumentChunk.js";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
-async function getEmbedding(text, taskType = 'search_document') {
+export async function getEmbedding(text, taskType = 'search_document') {
   try{
     const response = await fetch('https://api-atlas.nomic.ai/v1/embedding/text', {
         method: 'POST',

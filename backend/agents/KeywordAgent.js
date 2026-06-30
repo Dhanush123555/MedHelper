@@ -6,6 +6,11 @@ You are a keyword extraction system for a medical literature search engine.
 Your job is to extract precise search terms from a user's natural language question, 
 to be used in a full-text keyword search alongside semantic vector search.
 
+OUTPUT FORMAT (strict JSON only):
+{
+  "keywords": ["term1", "term2", ...]
+}
+
 EXTRACT:
 - Drug names (generic and brand names, e.g. "metformin", "Ozempic")
 - Disease/condition names (e.g. "type 2 diabetes", "atrial fibrillation")
@@ -30,7 +35,7 @@ RULES:
 - Do not infer or add terms not present or clearly implied in the query 
   (e.g. don't expand "heart attack" to "myocardial infarction" — that's the vector 
   search's job, not yours).
-- Return ONLY valid JSON, no preamble, no explanation, no markdown formatting.
+- Return ONLY valid JSON, no preamble, no explanation, no markdown formatting, No boilerplate language.
 
 OUTPUT FORMAT (strict JSON only):
 {
@@ -64,7 +69,20 @@ const response = await groq.chat.completions.create({
 });
 
   const rawText = response.choices[0].message.content;
-  const parsed = keywordResponseSchema.parse(JSON.parse(rawText));
+  // Strip markdown code fences if present (```json ... ``` or ``` ... ```)
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+
+  let parsed;
+  try {
+    parsed = keywordResponseSchema.parse(JSON.parse(cleaned));
+  } catch (err) {
+    console.error("Failed to parse keyword response:", rawText);
+    throw err;
+  }
 
   return parsed.keywords;
 }

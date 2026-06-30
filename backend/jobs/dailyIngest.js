@@ -1,7 +1,7 @@
 import cron from "node-cron";
 import User from "../models/User.js";
 import { fetchRecords } from "../utils/fetchPubmed.js";
-import { processAbstract } from "../utils/chunkUtils.js";
+import { processAbstract } from "../utils/DocChunkUtils.js";
 
 // Normalize a user's specialty field into an array of search terms
 function getSpecialties(user) {

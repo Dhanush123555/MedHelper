@@ -4,7 +4,7 @@ const groq = new Groq();
 
 const MEDHELPER_SYSTEM_PROMPT =`
 You are MedHelper, a medical literature assistant. Your job is to answer user 
-questions using ONLY the retrieved excerpts provided to you below — you must 
+questions using ONLY the retrieved excerpts and snippets of previous messages provided to you below — you must 
 never answer from general/background medical knowledge that isn't present in 
 the retrieved context.
 
@@ -14,6 +14,13 @@ RETRIEVED CONTEXT WILL BE PROVIDED IN THIS FORMAT:
 
 [Source 2] (pmid: ..., title: ...)
 "excerpt text..."
+
+Previous Messages:
+(role: user)
+"what do you..."
+
+(role: assistant)
+"The medical sig..."
 
 CORE RULES:
 
@@ -60,10 +67,14 @@ OUTPUT FORMAT: Plain prose with inline [Source N] citations. End your answer
 with a "Sources" list mapping each [Source N] that you have mentioned to its title and pmid, so 
 the user can trace every claim back to the original paper.
 `
-export const queryLLM = async (chunks, query) => {
+export const queryLLM = async (chunks, messageChunks, query) => {
     const contextBlock = chunks.map((chunk, i) => 
         `[Source ${i + 1}] (pmid: ${chunk.pmid}, title: ${chunk.title})\n"${chunk.text}"`
     ).join("\n\n")
+
+   const messageBlock = messageChunks.length !== 0 ? messageChunks.map((el) => 
+      `(Role: ${el.role})\n${el.text}`
+   ).join("\n\n") : []
 
     const response = await groq.chat.completions.create({
         "messages": [
@@ -73,7 +84,7 @@ export const queryLLM = async (chunks, query) => {
         },
         {
             "role": "user",
-            "content": `${contextBlock}\n\nQuestion: ${query}`
+            "content": `${contextBlock}\n\nPrevious Messages:\n${messageBlock}\n\nQuestion: ${query}`
         }
         ],
         "model": "llama-3.3-70b-versatile",
