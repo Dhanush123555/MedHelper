@@ -11,10 +11,10 @@ services:
     ports:
       - "4000:4000"
     environment:
-      - MONGODB_USERNAME="heydhanush2020_db_user"
-      - MONGODB_PASSWORD="sKz45FboHa2Xpfb6"
-      - MONGODB_URI="mongodb+srv://heydhanush2020_db_user:sKz45FboHa2Xpfb6@medhelper.j0zu9qd.mongodb.net"
-      - NCBI_API_KEY="bdf472b709fa2af23f577a0541bbe1627f08"
-      - NOMIC_API_KEY="nk-7NrbPSaMKUP0cUv1JPtaODVA1yEt5qfZN3UqGaZeHXM"
-      - GROQ_API_KEY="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"
-      - JWT_SECRET_KEY="8RBgXPSaMKUuser:sKeydhanusFboHa2Xp"
+      - MONGODB_USERNAME=${MONGODB_USERNAME}
+      - MONGODB_PASSWORD=${MONGODB_PASSWORD}
+      - MONGODB_URI=${MONGODB_URI}
+      - NCBI_API_KEY=${NCBI_API_KEY}
+      - NOMIC_API_KEY=${NOMIC_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
